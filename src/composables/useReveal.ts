@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-const isRevealed = ref(false)
+const isRevealed = ref(typeof window !== 'undefined' && window.innerWidth < 768)
 
 export function useReveal() {
   function reveal() { isRevealed.value = true }

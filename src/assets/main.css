@@ -85,6 +85,14 @@ html.dark .border-\[\#E8E4DC\]\/90 { border-color: rgba(42,42,46,0.9) !important
   background-clip: text;
 }
 
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C9A227 0%, #F0D060 50%, #C9A227 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Custom cursor */
 .cursor-dot {
   width: 8px;

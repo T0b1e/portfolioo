@@ -124,7 +124,7 @@ onMounted(() => {
           </span>
         </button>
 
-        <a :href="`mailto:${email}`" data-hover
+        <a href="https://mail.google.com/mail/?view=cm&to=narongkorn.tob@gmail.com" target="_blank" rel="noopener" data-hover
           class="inline-flex items-center gap-2 px-6 py-4 border border-[#E8E4DC] text-[#1C1C1E] text-sm font-medium rounded-full hover:border-[#2563EB] hover:text-[#2563EB] transition-all duration-300">
           Open mail app ↗
         </a>

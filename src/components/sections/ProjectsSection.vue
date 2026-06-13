@@ -10,6 +10,8 @@ const gridRef = ref<HTMLElement | null>(null)
 const activeFilter = ref('All')
 const searchQuery = ref('')
 const sortOrder = ref<'newest' | 'oldest' | 'default'>('default')
+const filterHasGithub = ref(false)
+const filterHasUrl = ref(false)
 const showAll = ref(false)
 const INITIAL_COUNT = 6
 
@@ -31,6 +33,7 @@ interface Project {
   image?: string
   githubUrl?: string
   liveUrl?: string
+  url?: string
   featured?: boolean
   wip?: boolean
 }
@@ -68,6 +71,7 @@ const projects: Project[] = [
     year: 'Apr 2026',
     githubUrl: 'https://github.com/T0b1e/fakwainaijai',
     featured: true,
+    url: "fakwainaijai.narongkorn.com"
   },
   {
     name: 'ChitChat',
@@ -112,6 +116,7 @@ const projects: Project[] = [
     year: 'Feb 2025',
     githubUrl: 'https://github.com/T0b1e/bill-share',
     featured: true,
+    url: "bill.narongkorn.com"
   },
   {
     name: 'fak-tuan',
@@ -122,6 +127,7 @@ const projects: Project[] = [
     category: 'Backend',
     year: '2025',
     githubUrl: 'https://github.com/T0b1e/fak-tuan',
+    url: "fak-tuan.narongkorn.com"
   },
   {
     name: 'red-line-api',
@@ -182,6 +188,8 @@ const projects: Project[] = [
     category: 'Mobile',
     year: 'Dec 2023',
     githubUrl: 'https://github.com/T0b1e/taxi-fare-flutter',
+    url: "taxi.narongkorn.com"
+
   },
   {
     name: 'Taxi Fare (Web)',
@@ -233,16 +241,6 @@ const projects: Project[] = [
     category: 'Tool',
     year: 'Dec 2023',
     githubUrl: 'https://github.com/T0b1e/library-system',
-  },
-  {
-    name: 'Git for Word',
-    icon: '📄',
-    description:
-      'GitHub-style version control designed specifically for Word documents in team workflows. Eliminates the "final / final_01 / real_final" file-naming problem.',
-    tags: ['C#', '.NET', 'Windows Form'],
-    category: 'Tool',
-    year: 'Mid 2023',
-    githubUrl: 'https://github.com/T0b1e/git-for-word',
   },
   {
     name: 'takeOutBullet',
@@ -304,7 +302,9 @@ const filtered = computed(() => {
       p.name.toLowerCase().includes(q) ||
       p.description.toLowerCase().includes(q) ||
       p.tags.some((t) => t.toLowerCase().includes(q))
-    return matchesCategory && matchesSearch
+    const matchesGithub = !filterHasGithub.value || !!p.githubUrl
+    const matchesUrl = !filterHasUrl.value || !!(p.liveUrl || p.url)
+    return matchesCategory && matchesSearch && matchesGithub && matchesUrl
   })
 
   if (sortOrder.value === 'newest') return [...list].sort((a, b) => yearToNum(b.year) - yearToNum(a.year))
@@ -320,7 +320,7 @@ const displayedProjects = computed(() => {
 
 const hiddenCount = computed(() => Math.max(0, filtered.value.length - INITIAL_COUNT))
 
-watch([activeFilter, searchQuery], () => { showAll.value = false; sortOrder.value = 'default' })
+watch([activeFilter, searchQuery, filterHasGithub, filterHasUrl], () => { showAll.value = false; sortOrder.value = 'default' })
 
 onMounted(() => {
   if (!sectionRef.value) return
@@ -373,7 +373,8 @@ function onImgError(name: string) {
       </div>
 
       <p class="reveal-up text-[#6B7280] font-thai mb-8 max-w-lg">
-        โปรเจกต์ที่สร้างจากความอยากรู้ ทั้งเพื่อแก้ปัญหาจริง และเพื่อการเรียนรู้
+        Most of my project are came from something i met in daily life that i want to solve it, or just a random idea
+        that i want to try it out.
       </p>
 
       <!-- Search + Filters -->
@@ -404,24 +405,46 @@ function onImgError(name: string) {
         <div class="flex flex-wrap items-center gap-2">
           <button v-for="f in filters" :key="f" data-hover
             class="px-4 py-1.5 text-sm font-medium rounded-full border transition-all duration-200" :class="activeFilter === f
-                ? 'bg-[#1C1C1E] text-white border-[#1C1C1E]'
-                : 'bg-transparent text-[#6B7280] border-[#E8E4DC] hover:border-[#2563EB] hover:text-[#2563EB]'
+              ? 'bg-[#1C1C1E] text-white border-[#1C1C1E]'
+              : 'bg-transparent text-[#6B7280] border-[#E8E4DC] hover:border-[#2563EB] hover:text-[#2563EB]'
               " @click="activeFilter = f">
             {{ f }}
           </button>
+          <!-- Checkbox filters -->
+          <label class="flex items-center gap-1.5 cursor-pointer select-none group">
+            <input type="checkbox" v-model="filterHasGithub"
+              class="w-3.5 h-3.5 rounded border-[#E8E4DC] accent-[#1C1C1E] cursor-pointer" />
+            <span class="text-xs text-[#6B7280] group-hover:text-[#1C1C1E] transition-colors flex items-center gap-1">
+              <svg viewBox="0 0 16 16" class="w-3 h-3 fill-current" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+              GitHub
+            </span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none group">
+            <input type="checkbox" v-model="filterHasUrl"
+              class="w-3.5 h-3.5 rounded border-[#E8E4DC] accent-[#2563EB] cursor-pointer" />
+            <span class="text-xs text-[#6B7280] group-hover:text-[#2563EB] transition-colors flex items-center gap-1">
+              <svg viewBox="0 0 16 16" class="w-3 h-3 fill-current" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z" />
+                <path
+                  d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z" />
+              </svg>
+              Live URL
+            </span>
+          </label>
+
           <div class="ml-auto flex items-center gap-3">
             <!-- Timeline sort toggle -->
             <div class="flex items-center gap-1 p-1 bg-white border border-[#E8E4DC] rounded-full">
-              <button
-                class="px-3 py-1 text-xs font-medium rounded-full transition-all duration-200"
+              <button class="px-3 py-1 text-xs font-medium rounded-full transition-all duration-200"
                 :class="sortOrder === 'newest' ? 'bg-[#1C1C1E] text-white' : 'text-[#6B7280] hover:text-[#1C1C1E]'"
-                @click="sortOrder = sortOrder === 'newest' ? 'default' : 'newest'"
-              >↓ Newest</button>
-              <button
-                class="px-3 py-1 text-xs font-medium rounded-full transition-all duration-200"
+                @click="sortOrder = sortOrder === 'newest' ? 'default' : 'newest'">↓ Newest</button>
+              <button class="px-3 py-1 text-xs font-medium rounded-full transition-all duration-200"
                 :class="sortOrder === 'oldest' ? 'bg-[#1C1C1E] text-white' : 'text-[#6B7280] hover:text-[#1C1C1E]'"
-                @click="sortOrder = sortOrder === 'oldest' ? 'default' : 'oldest'"
-              >↑ Oldest</button>
+                @click="sortOrder = sortOrder === 'oldest' ? 'default' : 'oldest'">↑ Oldest</button>
             </div>
             <span class="text-xs text-[#6B7280]">
               {{ filtered.length }} project{{ filtered.length !== 1 ? 's' : '' }}
@@ -459,7 +482,8 @@ function onImgError(name: string) {
                 </svg>
                 <span class="text-[10px] font-semibold leading-none">GitHub</span>
               </a>
-              <a v-if="project.liveUrl" :href="project.liveUrl" target="_blank" rel="noopener" data-hover
+              <a v-if="project.liveUrl || project.url" :href="project.liveUrl ?? `https://${project.url}`"
+                target="_blank" rel="noopener" data-hover
                 class="flex items-center gap-1 px-2 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-all duration-200 shadow-sm"
                 @click.stop>
                 <svg viewBox="0 0 16 16" class="w-3 h-3 fill-current" xmlns="http://www.w3.org/2000/svg">

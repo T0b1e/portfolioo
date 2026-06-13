@@ -62,7 +62,7 @@ onUnmounted(() => idleTween?.kill())
 .pull-cord {
   position: fixed;
   top: 0;
-  right: 10%;
+  right: 2.5%;
   transform: translateX(-50%);
   transform-origin: top center;
   z-index: 10000;
@@ -70,6 +70,10 @@ onUnmounted(() => idleTween?.kill())
   flex-direction: column;
   align-items: center;
   cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .pull-cord { display: none; }
 }
 
 .bracket {

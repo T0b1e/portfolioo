@@ -12,20 +12,21 @@ const skillsRef = ref<HTMLElement | null>(null)
 type Category = 'Frontend' | 'Mobile' | 'Backend' | 'Database' | 'Tools'
 const activeCategory = ref<Category | 'All'>('All')
 
-const techs: { name: string; icon: string; category: Category; level: number }[] = [
+const techs: { name: string; icon: string; category: Category; level: number; badges?: string[] }[] = [
   // Frontend
-  { name: 'HTML', icon: '🌐', category: 'Frontend', level: 95 },
+  { name: 'HTML', icon: '🌐', category: 'Frontend', level: 95, badges: ['Favorite'] },
   { name: 'CSS', icon: '🎨', category: 'Frontend', level: 92 },
   { name: 'JavaScript', icon: '🟨', category: 'Frontend', level: 90 },
+  { name: 'PHP', icon: '🟪', category: 'Frontend', level: 92 },
   { name: 'Vue.js', icon: '💚', category: 'Frontend', level: 90 },
   { name: 'React', icon: '⚛️', category: 'Frontend', level: 78 },
-  { name: 'Next.js', icon: '▲', category: 'Frontend', level: 72 },
+  { name: 'Next.js', icon: '▲', category: 'Frontend', level: 72, badges: ['Favorite'] },
   { name: 'Svelte', icon: '🔥', category: 'Frontend', level: 60 },
   // Mobile
   { name: 'Flutter', icon: '💙', category: 'Mobile', level: 80 },
   { name: 'Dart', icon: '🎯', category: 'Mobile', level: 80 },
   // Backend
-  { name: 'Python', icon: '🐍', category: 'Backend', level: 82 },
+  { name: 'Python', icon: '🐍', category: 'Backend', level: 82, badges: ['Favorite'] },
   { name: 'Elysia', icon: '🦊', category: 'Backend', level: 75 },
   { name: 'C', icon: '🔵', category: 'Backend', level: 65 },
   { name: 'C++', icon: '🔷', category: 'Backend', level: 62 },
@@ -34,16 +35,17 @@ const techs: { name: string; icon: string; category: Category; level: number }[]
   // Database
   { name: 'SQL', icon: '🗄️', category: 'Database', level: 80 },
   { name: 'SQLite', icon: '🪶', category: 'Database', level: 78 },
-  { name: 'PostgreSQL', icon: '🐘', category: 'Database', level: 75 },
+  { name: 'PostgreSQL', icon: '🐘', category: 'Database', level: 75, badges: ['Favorite'] },
   { name: 'Firebase', icon: '🔶', category: 'Database', level: 72 },
   // Tools
-  { name: 'Git', icon: '🌿', category: 'Tools', level: 90 },
+  { name: 'Git', icon: '🌿', category: 'Tools', level: 90, badges: ['Favorite'] },
   { name: 'Linux', icon: '🐧', category: 'Tools', level: 72 },
   { name: 'Docker', icon: '🐳', category: 'Tools', level: 65 },
+  { name: 'Xampp', icon: '🗂️', category: 'Tools', level: 65 },
+  { name: 'Jasper', icon: '📊', category: 'Tools', level: 65 },
   { name: 'Figma', icon: '🎭', category: 'Tools', level: 75 },
   { name: 'Canva', icon: '🖌️', category: 'Tools', level: 80 },
   { name: 'Word', icon: '📝', category: 'Tools', level: 85 },
-
   { name: 'Hammer', icon: '🔨', category: 'Tools', level: 85 },
   { name: '3D Printer', icon: '🖨️', category: 'Tools', level: 85 },
   { name: 'Printer', icon: '🖶', category: 'Tools', level: 85 },
@@ -130,15 +132,14 @@ function switchCategory(cat: typeof activeCategory.value) {
         <div v-for="tech in filteredTechs()" :key="tech.name"
           class="skill-card group relative bg-[#FAFAF8] border border-[#E8E4DC] rounded-xl p-3 md:p-4 flex flex-col items-center gap-1.5 md:gap-2 cursor-default hover:border-[#2563EB] hover:shadow-lg hover:shadow-[#2563EB]/5 transition-all duration-300 hover:-translate-y-1"
           data-hover>
+          <!-- Favorite / custom badges — always visible, top-left -->
+          <span v-for="badge in (tech.badges ?? [])" :key="badge"
+            class="absolute top-1.5 left-1.5 text-[10px] font-semibold text-[#C9A227] bg-[#C9A227]/10 border border-[#C9A227]/30 px-1.5 py-0.5 rounded-full leading-none">
+            ★ {{ badge }}
+          </span>
+
           <span class="text-xl md:text-2xl">{{ tech.icon }}</span>
           <span class="text-[10px] md:text-xs font-medium text-[#1C1C1E] text-center leading-tight">{{ tech.name }}</span>
-
-          <!-- Level bar -->
-          <div class="w-full h-0.5 bg-[#E8E4DC] rounded-full overflow-hidden mt-0.5">
-            <div
-              class="h-full bg-gradient-to-r from-[#2563EB] to-[#93C5FD] rounded-full transition-all duration-700 group-hover:opacity-100 opacity-60"
-              :style="{ width: `${tech.level}%` }" />
-          </div>
 
           <!-- Category badge — hidden on mobile to save space -->
           <span

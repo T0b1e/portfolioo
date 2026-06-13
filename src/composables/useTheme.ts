@@ -8,13 +8,15 @@ function apply(dark: boolean) {
 
 export function useTheme() {
   function init() {
-    isDark.value = sessionStorage.getItem('theme') === 'dark'
+    isDark.value = localStorage.getItem('pfl-theme') === 'dark'
+    
+    console.log(isDark.value)
     apply(isDark.value)
   }
 
   function toggle() {
     isDark.value = !isDark.value
-    sessionStorage.setItem('theme', isDark.value ? 'dark' : 'light')
+    localStorage.setItem('pfl-theme', isDark.value ? 'dark' : 'light')
     apply(isDark.value)
   }
 

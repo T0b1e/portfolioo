@@ -1,15 +1,15 @@
 ﻿<script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useTheme } from '@/composables/useTheme'
 
 const router = useRouter()
+const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 const { isDark, toggle: toggleTheme } = useTheme()
 
 const navLinks = [
-  { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
@@ -24,8 +24,11 @@ function onScroll() {
 function navigate(href: string) {
   menuOpen.value = false
   if (href.startsWith('#')) {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (route.path !== '/') {
+      router.push('/' + href)
+    } else {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    }
   } else {
     router.push(href)
   }
@@ -46,10 +49,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <!-- Logo -->
       <a
         href="#"
-        class="font-thai text-[#1C1C1E] font-semibold text-lg tracking-tight hover:text-[#2563EB] transition-colors duration-300"
+        class="font-thai font-semibold text-lg tracking-tight transition-colors duration-300"
+        :class="scrolled ? 'hover:text-[#2563EB]' : 'hover:text-white/70'"
         @click.prevent="navigate('/')"
       >
-        <span class="text-gradient-blue font-bold">N.</span>Tob
+        <span :class="scrolled ? 'text-gradient-blue' : 'text-white'" class="font-bold">Narongkorn Kitrungrot</span>
       </a>
 
       <!-- Desktop links -->
@@ -57,7 +61,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         <li v-for="link in navLinks" :key="link.href">
           <a
             :href="link.href"
-            class="link-underline text-sm font-medium text-[#6B7280] hover:text-[#1C1C1E] transition-colors duration-300 tracking-wide"
+            class="link-underline text-sm font-medium transition-colors duration-300 tracking-wide"
+            :class="scrolled ? 'text-[#6B7280] hover:text-[#1C1C1E]' : 'text-white/70 hover:text-white'"
             @click.prevent="navigate(link.href)"
           >
             {{ link.label }}
@@ -69,7 +74,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <button
         data-hover
         aria-label="Toggle dark mode"
-        class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E8E4DC] text-[#6B7280] hover:border-[#2563EB] hover:text-[#2563EB] transition-all duration-300"
+        class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full transition-all duration-300"
+        :class="scrolled
+          ? 'border border-[#E8E4DC] text-[#6B7280] hover:border-[#2563EB] hover:text-[#2563EB]'
+          : 'border border-white/30 text-white/70 hover:border-white hover:text-white'"
         @click="toggleTheme"
       >
         <!-- Sun (shown in dark mode) -->
@@ -81,16 +89,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-
-      <!-- CTA -->
-      <a
-        href="mailto:narongkorn.tob@gmail.com"
-        data-hover
-        class="hidden md:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-[#2563EB] text-[#2563EB] rounded-full hover:bg-[#2563EB] hover:text-white transition-all duration-300"
-      >
-        Hire me
-      </a>
-
+      
       <!-- Mobile burger -->
       <button
         class="md:hidden flex flex-col gap-1.5 p-1"
@@ -98,16 +97,16 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         aria-label="Toggle menu"
       >
         <span
-          class="block w-6 h-0.5 bg-[#1C1C1E] transition-all duration-300"
-          :class="menuOpen ? 'rotate-45 translate-y-2' : ''"
+          class="block w-6 h-0.5 transition-all duration-300"
+          :class="[scrolled ? 'bg-[#1C1C1E]' : 'bg-white', menuOpen ? 'rotate-45 translate-y-2' : '']"
         />
         <span
-          class="block w-6 h-0.5 bg-[#1C1C1E] transition-all duration-300"
-          :class="menuOpen ? 'opacity-0' : ''"
+          class="block w-6 h-0.5 transition-all duration-300"
+          :class="[scrolled ? 'bg-[#1C1C1E]' : 'bg-white', menuOpen ? 'opacity-0' : '']"
         />
         <span
-          class="block w-6 h-0.5 bg-[#1C1C1E] transition-all duration-300"
-          :class="menuOpen ? '-rotate-45 -translate-y-2' : ''"
+          class="block w-6 h-0.5 transition-all duration-300"
+          :class="[scrolled ? 'bg-[#1C1C1E]' : 'bg-white', menuOpen ? '-rotate-45 -translate-y-2' : '']"
         />
       </button>
     </div>
