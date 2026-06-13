@@ -53,6 +53,15 @@ const techs: { name: string; icon: string; category: Category; level: number; ba
 
 const categories = ['All', 'Frontend', 'Mobile', 'Backend', 'Database', 'Tools'] as const
 
+const categoryMeta: Record<typeof categories[number], { icon: string }> = {
+  All:      { icon: '✦' },
+  Frontend: { icon: '🎨' },
+  Mobile:   { icon: '📱' },
+  Backend:  { icon: '⚙️' },
+  Database: { icon: '🗄️' },
+  Tools:    { icon: '🔧' },
+}
+
 const filteredTechs = () =>
   activeCategory.value === 'All'
     ? techs
@@ -114,17 +123,20 @@ function switchCategory(cat: typeof activeCategory.value) {
       </h2>
 
       <!-- Category filters — horizontal scroll on mobile -->
-      <div class="reveal-up mb-8 -mx-4 px-4 md:mx-0 md:px-0">
-        <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide md:flex-wrap">
+      <div class="reveal-up mb-8 relative">
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide md:flex-wrap -mx-4 px-4 md:mx-0 md:px-0">
           <button v-for="cat in categories" :key="cat" data-hover
-            class="flex-shrink-0 px-4 py-1.5 text-sm font-medium rounded-full border transition-all duration-200"
+            class="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-full border transition-all duration-200"
             :class="activeCategory === cat
-              ? 'bg-[#1C1C1E] text-white border-[#1C1C1E]'
-              : 'bg-transparent text-[#6B7280] border-[#E8E4DC] hover:border-[#2563EB] hover:text-[#2563EB]'"
+              ? 'bg-[#1C1C1E] text-white border-[#1C1C1E] shadow-sm'
+              : 'bg-white text-[#6B7280] border-[#E8E4DC] hover:border-[#2563EB] hover:text-[#2563EB]'"
             @click="switchCategory(cat)">
+            <span class="text-base leading-none">{{ categoryMeta[cat].icon }}</span>
             {{ cat }}
           </button>
         </div>
+        <!-- Right fade — hints at horizontal scroll on mobile -->
+        <div class="absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-white to-transparent pointer-events-none md:hidden" />
       </div>
 
       <!-- Skills grid -->

@@ -70,9 +70,13 @@ onMounted(() => {
     }
   )
 
+  // Set initial hidden state via JS so cards are visible if ScrollTrigger misfires
+  gsap.set('.social-card', { opacity: 0, y: 20, scale: 0.95 })
+
   ScrollTrigger.create({
     trigger: sectionRef.value.querySelector('.social-grid'),
-    start: 'top 80%',
+    start: 'top 100%',
+    once: true,
     onEnter: () => {
       animate('.social-card', {
         opacity: [0, 1],
@@ -148,7 +152,7 @@ onMounted(() => {
         <a v-for="social in socials" :key="social.label" :href="social.href"
           :target="social.href.startsWith('mailto') || social.href.startsWith('tel') ? '_self' : '_blank'"
           rel="noopener" data-hover
-          class="social-card opacity-0 group flex flex-col items-center gap-3 p-5 bg-white border border-[#E8E4DC] rounded-2xl hover:border-[#2563EB] hover:shadow-lg hover:shadow-[#2563EB]/5 transition-all duration-300 hover:-translate-y-1">
+          class="social-card group flex flex-col items-center gap-3 p-5 bg-white border border-[#E8E4DC] rounded-2xl hover:border-[#2563EB] hover:shadow-lg hover:shadow-[#2563EB]/5 transition-all duration-300 hover:-translate-y-1">
           <!-- Platform icon -->
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"

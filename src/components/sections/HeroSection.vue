@@ -194,12 +194,12 @@ const socials = [
       </div>
 
       <!-- Right: Visual card -->
-      <div class="hero-visual hidden md:flex justify-center items-center">
-        <div class="relative w-full">
-          <!-- Decorative rings -->
-          <div class="absolute -inset-3 rounded-3xl border border-dashed border-white/10 animate-spin"
+      <div class="hero-visual flex justify-center items-center mt-2 md:mt-0">
+        <div class="relative w-full max-w-sm md:max-w-none mb-8 md:mb-0">
+          <!-- Decorative rings — desktop only -->
+          <div class="hidden md:block absolute -inset-3 rounded-3xl border border-dashed border-white/10 animate-spin"
             style="animation-duration: 20s;" />
-          <div class="absolute -inset-0.5 rounded-3xl border border-dashed border-[#C9A227]/25 animate-spin"
+          <div class="hidden md:block absolute -inset-0.5 rounded-3xl border border-dashed border-[#C9A227]/25 animate-spin"
             style="animation-duration: 14s; animation-direction: reverse;" />
 
           <!-- Photo -->
@@ -216,11 +216,22 @@ const socials = [
               </span>
               <span class="text-xs text-white font-thai font-medium">Fukuoka, Japan</span>
             </div>
+
+            <!-- Signature card — inset on mobile, offset on desktop -->
+            <div
+              class="absolute bottom-3 left-3 md:hidden bg-white rounded-xl shadow-lg border border-white/10 px-2.5 pt-2.5 pb-1.5 w-28">
+              <p class="text-[9px] text-[#6B7280] uppercase tracking-[0.2em] mb-1">Signature</p>
+              <svg viewBox="80 270 1000 530" xmlns="http://www.w3.org/2000/svg" class="w-full" aria-hidden="true">
+                <path
+                  d="M516.73,560.736c1.668,-17.712 16.895,-36.424 25.167,-51.379c21.505,-38.884 62.185,-99.501 45.475,-147.048c-10.499,-29.875 -66.853,-23.386 -90.405,-23.022c-9.276,0.143 -18.525,0.654 -27.772,1.383c-0.353,0.028 -9.778,0.986 -9.787,0.768c-0.062,-1.476 9.735,-4.769 10.616,-5.126c12.435,-5.034 25.2,-9.225 38.045,-13.077c45.541,-13.657 92.358,-22.915 138.883,-32.5c12.788,-2.635 25.547,-5.355 38.276,-8.263c2.559,-0.585 9.307,-3.428 11.916,-1.573c3.277,2.33 -0.328,11.781 -1.172,14.416c-4.338,13.537 -10.858,26.533 -17.46,39.074c-29.256,55.573 -68.101,105.04 -101.866,157.777c-9.085,14.19 -18.115,28.767 -25.045,44.163c-0.684,1.519 -6.162,12.134 -3.485,13.812c3.775,2.366 15.45,-10.007 17.495,-11.822c15.841,-14.062 31.52,-28.275 47.689,-41.968c62.181,-52.661 144.013,-99.152 188.209,-169.519c2.8,-4.458 5.301,-9.118 7.262,-14.009c12.294,-30.667 -36.397,-9.875 -48.579,-4.655c-6.958,2.981 -37.881,14.667 -16.74,19.355c3.402,0.754 6.86,1.3 10.305,1.807c51.607,7.593 104.916,6.636 156.916,10.277c13.496,0.945 27.024,1.913 40.463,3.508c2.6,0.309 11.559,0.308 12.013,4.401c0.745,6.709 -12.192,13.102 -16.42,15.779c-20.672,13.09 -43.036,23.279 -63.689,36.412c-2.071,1.317 -22.022,12.985 -19.991,17.362c2.611,5.628 28.599,3.792 32.973,3.908c31.928,0.844 63.897,-0.842 95.826,-1.075c9.802,-0.072 19.629,-0.252 29.428,0.091c0.563,0.02 8.569,-0.2 7.727,2.094c-3.633,9.903 -35.276,18.198 -43.346,21.556c-45.353,18.872 -91.508,35.803 -138.095,51.357c-137.652,45.958 -278.288,81.949 -416.779,125.135c-13.861,4.322 -32.738,10.383 -46.667,15.153c-45.936,15.731 -113.956,34.274 -142.239,78.775"
+                  fill="none" stroke="#C9A227" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
           </div>
 
-          <!-- Signature card -->
+          <!-- Signature card — offset version, desktop only -->
           <div
-            class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-lg border border-white/10 px-3 pt-3 pb-2 w-36">
+            class="hidden md:block absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-lg border border-white/10 px-3 pt-3 pb-2 w-36">
             <p class="text-[10px] text-[#6B7280] uppercase tracking-[0.2em] mb-1">Signature</p>
             <svg viewBox="80 270 1000 530" xmlns="http://www.w3.org/2000/svg" class="w-full" aria-hidden="true">
               <path
@@ -229,10 +240,10 @@ const socials = [
             </svg>
           </div>
 
-          <!-- Orbit dots -->
-          <div class="absolute -top-2 left-1/2 w-3 h-3 -translate-x-1/2 rounded-full bg-[#C9A227] shadow-lg" />
-          <div class="absolute -bottom-2 left-1/2 w-2 h-2 -translate-x-1/2 rounded-full bg-[#C9A227]/50" />
-          <div class="absolute top-1/2 -right-2 w-2 h-2 -translate-y-1/2 rounded-full bg-white/20" />
+          <!-- Orbit dots — desktop only -->
+          <div class="hidden md:block absolute -top-2 left-1/2 w-3 h-3 -translate-x-1/2 rounded-full bg-[#C9A227] shadow-lg" />
+          <div class="hidden md:block absolute -bottom-2 left-1/2 w-2 h-2 -translate-x-1/2 rounded-full bg-[#C9A227]/50" />
+          <div class="hidden md:block absolute top-1/2 -right-2 w-2 h-2 -translate-y-1/2 rounded-full bg-white/20" />
         </div>
       </div>
     </div>
