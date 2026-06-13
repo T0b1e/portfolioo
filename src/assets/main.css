@@ -1,0 +1,247 @@
+﻿@import "tailwindcss";
+
+/* Class-based dark mode — toggled by adding .dark to <html> */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-blue: #2563EB;
+  --color-blue-light: #93C5FD;
+  --color-blue-pale: #EFF6FF;
+  --color-navy: #0F172A;
+  --color-ink: #1C1C1E;
+  --color-muted: #6B7280;
+  --color-surface: #FAFAF8;
+  --color-border: #E8E4DC;
+  --font-sans: 'Space Grotesk', 'Sarabun', sans-serif;
+  --font-thai: 'Sarabun', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', 'Sarabun', sans-serif;
+  background-color: #FAFAF8;
+  color: #1C1C1E;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: url('/cur/Doge Dog.cur'), auto;
+}
+
+a, button, [data-hover] {
+  cursor: url('/cur/Doge Dog.cur'), pointer;
+}
+
+#app {
+  position: relative;
+}
+
+/* Thin gold scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #FAFAF8; }
+::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 2px; }
+html.dark ::-webkit-scrollbar-track { background: #0F1117; }
+
+/* Selection */
+::selection { background: #93C5FD; color: #0F172A; }
+html.dark ::selection { background: #1D4ED8; color: #F0EFED; }
+
+/* ── Dark mode global overrides ───────────────────────── */
+html.dark {
+  color-scheme: dark;
+}
+html.dark body {
+  background-color: #0F1117;
+  color: #F0EFED;
+}
+/* Section and nav backgrounds */
+html.dark section,
+html.dark nav { background-color: #0F1117 !important; }
+/* Scrolled nav gets a slightly elevated surface */
+html.dark nav.scrolled-nav { background-color: rgba(15,17,23,0.92) !important; }
+/* White cards → dark surface */
+html.dark .bg-white { background-color: #16161A !important; }
+/* Specific utility overrides */
+html.dark .bg-\[\#FAFAF8\] { background-color: #0F1117 !important; }
+html.dark .bg-\[\#EFF6FF\] { background-color: #0d1a33 !important; }
+html.dark .bg-\[\#F9FAFB\] { background-color: #1A1A1F !important; }
+html.dark .text-\[\#1C1C1E\] { color: #F0EFED !important; }
+html.dark .text-\[\#6B7280\] { color: #9CA3AF !important; }
+html.dark .border-\[\#E8E4DC\] { border-color: #2A2A2E !important; }
+html.dark .border-\[\#E8E4DC\]\/90 { border-color: rgba(42,42,46,0.9) !important; }
+
+/* Thai font utility */
+.font-thai {
+  font-family: 'Sarabun', sans-serif;
+}
+
+/* Blue gradient text */
+.text-gradient-blue {
+  background: linear-gradient(135deg, #1D4ED8 0%, #60A5FA 50%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom cursor */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #2563EB;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(37, 99, 235, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+}
+
+/* Hover underline */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #2563EB;
+  transition: width 0.3s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Section base animation */
+.reveal-target {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Grain overlay */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9998;
+  animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 2%); }
+  30% { transform: translate(-1%, 4%); }
+  40% { transform: translate(4%, -1%); }
+  50% { transform: translate(-3%, 3%); }
+  60% { transform: translate(2%, -4%); }
+  70% { transform: translate(-4%, 2%); }
+  80% { transform: translate(3%, -2%); }
+  90% { transform: translate(-2%, 4%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Hide scrollbar while keeping scroll functionality */
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Blog prose styles */
+.prose {
+  color: #374151;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  max-width: 65ch;
+}
+.prose p { margin-bottom: 1.4em; }
+.prose h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-top: 2.4em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #E8E4DC;
+}
+.prose h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+}
+.prose a { color: #2563EB; text-decoration: underline; text-underline-offset: 3px; }
+.prose a:hover { color: #1D4ED8; }
+.prose strong { color: #1C1C1E; font-weight: 600; }
+.prose em { color: #4B5563; }
+.prose ol, .prose ul { padding-left: 1.5em; margin-bottom: 1.4em; }
+.prose ol { list-style: decimal; }
+.prose ul { list-style: disc; }
+.prose li { margin-bottom: 0.4em; }
+.prose blockquote {
+  border-left: 3px solid #2563EB;
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  color: #6B7280;
+  font-style: italic;
+}
+.prose code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 0.875em;
+  background: #F1F5F9;
+  color: #2563EB;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.prose pre {
+  background: #0F172A;
+  color: #E2E8F0;
+  padding: 1.25em 1.5em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.6em 0;
+  font-size: 0.875em;
+  line-height: 1.7;
+}
+.prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
