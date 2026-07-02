@@ -14,7 +14,7 @@ const navLinks = [
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Blog (1 Recent Blog Written)', href: '/blog' },
 ]
 
 function onScroll() {

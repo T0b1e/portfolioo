@@ -8,47 +8,58 @@ gsap.registerPlugin(ScrollTrigger)
 
 const sectionRef = ref<HTMLElement | null>(null)
 const skillsRef = ref<HTMLElement | null>(null)
+const loadedIcons = ref<Record<string, boolean>>({})
+const erroredIcons = ref<Record<string, boolean>>({})
 
 type Category = 'Frontend' | 'Mobile' | 'Backend' | 'Database' | 'Tools'
 const activeCategory = ref<Category | 'All'>('All')
 
 const techs: { name: string; icon: string; category: Category; level: number; badges?: string[] }[] = [
   // Frontend
-  { name: 'HTML', icon: '🌐', category: 'Frontend', level: 95, badges: ['Favorite'] },
-  { name: 'CSS', icon: '🎨', category: 'Frontend', level: 92 },
-  { name: 'JavaScript', icon: '🟨', category: 'Frontend', level: 90 },
-  { name: 'PHP', icon: '🟪', category: 'Frontend', level: 92 },
-  { name: 'Vue.js', icon: '💚', category: 'Frontend', level: 90 },
-  { name: 'React', icon: '⚛️', category: 'Frontend', level: 78 },
-  { name: 'Next.js', icon: '▲', category: 'Frontend', level: 72, badges: ['Favorite'] },
-  { name: 'Svelte', icon: '🔥', category: 'Frontend', level: 60 },
+  { name: 'HTML', icon: '/img/html.svg', category: 'Frontend', level: 95, badges: ['Favorite'] },
+  { name: 'CSS', icon: '/img/css.svg', category: 'Frontend', level: 92 },
+  { name: 'JavaScript', icon: '/img/javascript.svg', category: 'Frontend', level: 90 },
+  { name: 'PHP', icon: '/img/php.svg', category: 'Frontend', level: 92 },
+  { name: 'Vue.js', icon: '/img/vuejs.svg', category: 'Frontend', level: 90 },
+  { name: 'React', icon: '/img/react.svg', category: 'Frontend', level: 78 },
+  { name: 'Next.js', icon: '/img/nextjs.svg', category: 'Frontend', level: 72, badges: ['Favorite'] },
+  { name: 'Svelte', icon: '/img/svelte.svg', category: 'Frontend', level: 60 },
+  { name: 'TypeScript', icon: '/img/typescript.svg', category: 'Frontend', level: 75 },
   // Mobile
-  { name: 'Flutter', icon: '💙', category: 'Mobile', level: 80 },
-  { name: 'Dart', icon: '🎯', category: 'Mobile', level: 80 },
+  { name: 'Flutter', icon: '/img/flutter.svg', category: 'Mobile', level: 80 },
+  { name: 'Dart', icon: '/img/dart.svg', category: 'Mobile', level: 80 },
   // Backend
-  { name: 'Python', icon: '🐍', category: 'Backend', level: 82, badges: ['Favorite'] },
-  { name: 'Elysia', icon: '🦊', category: 'Backend', level: 75 },
-  { name: 'C', icon: '🔵', category: 'Backend', level: 65 },
-  { name: 'C++', icon: '🔷', category: 'Backend', level: 62 },
-  { name: 'C#', icon: '🎵', category: 'Backend', level: 65 },
-  { name: '.NET', icon: '💜', category: 'Backend', level: 60 },
+  { name: 'Python', icon: '/img/python.svg', category: 'Backend', level: 82, badges: ['Favorite'] },
+  { name: 'Elysia', icon: '/img/elysiajs.svg', category: 'Backend', level: 75 },
+  { name: 'C', icon: '/img/c.svg', category: 'Backend', level: 65 },
+  { name: 'C++', icon: '/img/cpp.svg', category: 'Backend', level: 62 },
+  { name: 'C#', icon: '/img/csharp.svg', category: 'Backend', level: 65 },
+  { name: '.NET', icon: '/img/dotnet.svg', category: 'Backend', level: 60 },
   // Database
-  { name: 'SQL', icon: '🗄️', category: 'Database', level: 80 },
-  { name: 'SQLite', icon: '🪶', category: 'Database', level: 78 },
-  { name: 'PostgreSQL', icon: '🐘', category: 'Database', level: 75, badges: ['Favorite'] },
-  { name: 'Firebase', icon: '🔶', category: 'Database', level: 72 },
+  { name: 'SQL', icon: '/img/sql.svg', category: 'Database', level: 80 },
+  { name: 'SQLite', icon: '/img/sqlite.svg', category: 'Database', level: 78 },
+  { name: 'PostgreSQL', icon: '/img/postgresql.svg', category: 'Database', level: 75, badges: ['Favorite'] },
+  { name: 'Firebase', icon: '/img/firebase.svg', category: 'Database', level: 72 },
   // Tools
-  { name: 'Git', icon: '🌿', category: 'Tools', level: 90, badges: ['Favorite'] },
-  { name: 'Linux', icon: '🐧', category: 'Tools', level: 72 },
-  { name: 'Docker', icon: '🐳', category: 'Tools', level: 65 },
-  { name: 'Xampp', icon: '🗂️', category: 'Tools', level: 65 },
-  { name: 'Jasper', icon: '📊', category: 'Tools', level: 65 },
-  { name: 'Figma', icon: '🎭', category: 'Tools', level: 75 },
-  { name: 'Canva', icon: '🖌️', category: 'Tools', level: 80 },
-  { name: 'Word', icon: '📝', category: 'Tools', level: 85 },
-  { name: 'Hammer', icon: '🔨', category: 'Tools', level: 85 },
-  { name: '3D Printer', icon: '🖨️', category: 'Tools', level: 85 },
-  { name: 'Printer', icon: '🖶', category: 'Tools', level: 85 },
+  { name: 'Git', icon: '/img/git.svg', category: 'Tools', level: 90, badges: ['Favorite'] },
+  { name: 'Linux', icon: '/img/linux.svg', category: 'Tools', level: 72 },
+  { name: 'Docker', icon: '/img/docker.svg', category: 'Tools', level: 65 },
+  { name: 'Xampp', icon: '/img/xampp.svg', category: 'Tools', level: 65 },
+  { name: 'Jasper', icon: '/img/jasper.svg', category: 'Tools', level: 65 },
+  { name: 'Figma', icon: '/img/figma.svg', category: 'Tools', level: 75 },
+  { name: 'Canva', icon: '/img/canva.svg', category: 'Tools', level: 80 },
+  { name: 'Word', icon: '/img/word.svg', category: 'Tools', level: 85 },
+  { name: 'Hammer', icon: '/img/hammer.svg', category: 'Tools', level: 85 },
+  { name: '3D Printer', icon: '/img/3dprinter.svg', category: 'Tools', level: 85 },
+  { name: 'Printer', icon: '/img/printer.svg', category: 'Tools', level: 85 },
+  { name: 'Render', icon: '/img/render.svg', category: 'Tools', level: 70 },
+  { name: 'Cloudflare', icon: '/img/cloudflare.svg', category: 'Tools', level: 68 },
+  { name: 'Photoshop', icon: '/img/photoshop.svg', category: 'Tools', level: 72 },
+  { name: 'Postman', icon: '/img/postman.svg', category: 'Tools', level: 80 },
+  { name: 'VS Code', icon: '/img/vscode.svg', category: 'Tools', level: 90 },
+  { name: 'Visual Studio', icon: '/img/visual-studio.svg', category: 'Tools', level: 80 },
+  { name: 'GitHub', icon: '/img/github.svg', category: 'Tools', level: 88 },
+  { name: 'Google Analytics', icon: '/img/google-analytics.svg', category: 'Tools', level: 70 },
 ]
 
 const categories = ['All', 'Frontend', 'Mobile', 'Backend', 'Database', 'Tools'] as const
@@ -103,6 +114,18 @@ onMounted(() => {
   })
 })
 
+function onIconLoad(name: string) {
+  loadedIcons.value[name] = true
+}
+
+function onIconError(name: string) {
+  erroredIcons.value[name] = true
+}
+
+function iconInitials(name: string) {
+  return name.replace(/[^a-zA-Z0-9+#]/g, ' ').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
+}
+
 function switchCategory(cat: typeof activeCategory.value) {
   activeCategory.value = cat
   setTimeout(animateSkills, 10)
@@ -150,7 +173,27 @@ function switchCategory(cat: typeof activeCategory.value) {
             ★ {{ badge }}
           </span>
 
-          <span class="text-xl md:text-2xl">{{ tech.icon }}</span>
+          <div class="relative w-7 h-7 md:w-8 md:h-8 flex items-center justify-center">
+            <!-- skeleton -->
+            <div v-if="!loadedIcons[tech.name] && !erroredIcons[tech.name]"
+              class="absolute inset-0 rounded bg-[#E8E4DC] animate-pulse" />
+            <!-- fallback initials when image fails -->
+            <span v-if="erroredIcons[tech.name]"
+              class="w-7 h-7 md:w-8 md:h-8 flex items-center justify-center rounded bg-[#E8E4DC] text-[#6B7280] text-[9px] md:text-[10px] font-bold leading-none select-none">
+              {{ iconInitials(tech.name) }}
+            </span>
+            <!-- actual icon -->
+            <img
+              v-if="!erroredIcons[tech.name]"
+              :src="tech.icon"
+              :alt="tech.name"
+              loading="lazy"
+              class="w-7 h-7 md:w-8 md:h-8 object-contain transition-opacity duration-300"
+              :class="loadedIcons[tech.name] ? 'opacity-100' : 'opacity-0'"
+              @load="onIconLoad(tech.name)"
+              @error="onIconError(tech.name)"
+            />
+          </div>
           <span class="text-[10px] md:text-xs font-medium text-[#1C1C1E] text-center leading-tight">{{ tech.name }}</span>
 
           <!-- Category badge — hidden on mobile to save space -->

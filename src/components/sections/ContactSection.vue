@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { animate, stagger } from 'animejs'
+import BoardingPass3D from '@/components/ui/BoardingPass3D.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -203,6 +204,11 @@ onMounted(() => {
             <p class="text-[10px] text-[#6B7280] mt-0.5 leading-tight">{{ social.handle }}</p>
           </div>
         </a>
+      </div>
+
+      <!-- 3D boarding passes (front = data, back = random id) -->
+      <div class="reveal-up mt-16 h-[600px]">
+        <BoardingPass3D />
       </div>
     </div>
   </section>

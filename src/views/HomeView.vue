@@ -5,6 +5,7 @@ import ProjectsSection from '@/components/sections/ProjectsSection.vue'
 import ExperienceSection from '@/components/sections/ExperienceSection.vue'
 import LatestPostTeaser from '@/components/sections/LatestPostTeaser.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
+import PhotoBoothSection from '@/components/sections/PhotoBoothSection.vue'
 import Footer from '@/components/layout/Footer.vue'
 </script>
 
@@ -14,8 +15,9 @@ import Footer from '@/components/layout/Footer.vue'
     <TechStack />
     <ProjectsSection />
     <ExperienceSection />
-    <LatestPostTeaser />
+    <!-- <LatestPostTeaser /> -->
     <ContactSection />
+    <PhotoBoothSection />
     <Footer />
   </main>
 </template>

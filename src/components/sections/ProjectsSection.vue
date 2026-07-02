@@ -356,7 +356,7 @@ function onImgError(name: string) {
 </script>
 
 <template>
-  <section id="projects" ref="sectionRef" class="py-28 bg-[#FAFAF8]">
+  <section id="projects" ref="sectionRef" class="py-28 bg-[#FAFAF8] projects-serif">
     <div class="max-w-6xl mx-auto px-6">
       <!-- Label -->
       <div class="reveal-up flex items-center gap-4 mb-4">
@@ -565,3 +565,9 @@ function onImgError(name: string) {
     </div>
   </section>
 </template>
+
+<style scoped>
+.projects-serif {
+  font-family: 'Krub', 'Sarabun', sans-serif;
+}
+</style>

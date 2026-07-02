@@ -33,11 +33,7 @@ onMounted(() => {
 
         <!-- Fire label -->
         <div class="flex items-center gap-3 flex-shrink-0">
-          <span
-            ref="flameRef"
-            class="text-3xl inline-block"
-            style="transform-origin: bottom center; filter: drop-shadow(0 0 6px rgba(251,146,60,0.55));"
-          >🔥</span>
+          
           <div>
             <p class="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#6B7280]">Latest post</p>
             <p class="text-xs font-medium text-[#1C1C1E] mt-0.5">From the blog</p>
