@@ -19,54 +19,58 @@ const experiences: {
   stack: string[]
   bullets: string[]
   featured?: boolean
+  comingSoon?: string
 }[] = [
-  {
-    roleType: 'Freelance',
-    role: 'Full-Stack Developer',
-    company: 'PURE WATER & ICE COMPANY LIMITED',
-    period: 'Aug 2025 – Present',
-    duration: 'Ongoing',
-    stack: ['Next.js', 'ElysiaJS', 'PostgreSQL'],
-    bullets: [
-      'Designed and deployed a full-scale ERP',
-      'Developed and implemented a back-office system featuring a dashboard, master data management, and system utilities including automated logistics workflows for Goods Receipt (GR), Goods Issue (GI), and inventory movement',
-      'Built a Progressive Web App (PWA) enabling on-site operators to perform mobile item searches, location management, QR lookups, and schedule tracking via an integrated calendar',
-    ],
-    featured: true,
-  },
-  {
-    roleType: 'Internship',
-    role: 'Full-Stack Developer',
-    company: 'TaladHub',
-    period: 'May 2025 – Aug 2025',
-    duration: '3 months',
-    stack: ['Angular', 'C# .NET', 'PostgreSQL', 'JasperReports'],
-    bullets: [
-      'Contributed to the core development of the TaladHub backoffice, a centralized management platform for Thai fresh markets',
-      'Designed, developed, and deployed master data management and system utilities modules and invoice transaction system',
-      'Built a Report Issue workflow to streamline vendor maintenance requests',
-      'Integrated LINE LIFF to facilitate real-time communication and service workflows for market vendors',
-    ],
-  },
-  {
-    roleType: 'Part-time',
-    role: 'Full-Stack Developer',
-    company: 'PSU University Legal Department',
-    period: 'Jun 2023 – Jan 2025',
-    duration: '1.5 years',
-    stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Joomla'],
-    bullets: [
-      'Proposal Submission Management (Jan 2025): Engineered a proposal submission system featuring full CRUD data management and a dynamic dashboard to ensure workflow transparency',
-      'Work Log Recording (Oct 2024): Created a web-based activity tracking platform with file-attachment capabilities, advanced table filtering, and an automated monthly reporting dashboard for staff',
-      'Joomla Automation (Jun 2023): Developed a monitoring script to audit Joomla versions across university subdomains and automatically email alerts to departmental technical support',
-    ],
-  },
-]
+    {
+      roleType: 'Freelance',
+      role: 'Full-Stack Developer',
+      company: 'PURE WATER & ICE COMPANY LIMITED',
+      period: 'Aug 2025 – Present',
+      duration: 'Ongoing',
+      stack: ['Next.js', 'ElysiaJS', 'PostgreSQL'],
+      bullets: [
+        'Designed and deployed a full-scale ERP',
+        'Developed and implemented a back-office system featuring a dashboard, master data management, and system utilities including automated logistics workflows for Goods Receipt (GR), Goods Issue (GI), and inventory movement',
+        'Built a Progressive Web App (PWA) enabling on-site operators to perform mobile item searches, location management, QR lookups, and schedule tracking via an integrated calendar',
+        'Smart Camera: Detected and counted ice bags on a conveyor belt, sending data to Google Sheets in real time',
+        'DIY RFID Fingerprinting: Implemented a microcontroller to send data to Google Sheets in real time',
+      ],
+      featured: true,
+      comingSoon: 'ERP Container-Tracker',
+    },
+    {
+      roleType: 'Internship',
+      role: 'Full-Stack Developer',
+      company: 'TaladHub',
+      period: 'May 2025 – Aug 2025',
+      duration: '3 months',
+      stack: ['Angular', 'C# .NET', 'PostgreSQL', 'JasperReports'],
+      bullets: [
+        'Contributed to the core development of the TaladHub backoffice, a centralized management platform for Thai fresh markets',
+        'Designed, developed, and deployed master data management and system utilities modules and invoice transaction system',
+        'Built a Report Issue workflow to streamline vendor maintenance requests',
+        'Integrated LINE LIFF to facilitate real-time communication and service workflows for market vendors',
+      ],
+    },
+    {
+      roleType: 'Part-time',
+      role: 'Full-Stack Developer',
+      company: 'PSU University Legal Department',
+      period: 'Jun 2023 – Jan 2025',
+      duration: '1.5 years',
+      stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Joomla'],
+      bullets: [
+        'Proposal Submission Management (Jan 2025): Engineered a proposal submission system featuring full CRUD data management and a dynamic dashboard to ensure workflow transparency',
+        'Work Log Recording (Oct 2024): Created a web-based activity tracking platform with file-attachment capabilities, advanced table filtering, and an automated monthly reporting dashboard for staff',
+        'Joomla Automation (Jun 2023): Developed a monitoring script to audit Joomla versions across university subdomains and automatically email alerts to departmental technical support',
+      ],
+    },
+  ]
 
 const roleTypeMeta: Record<RoleType, { dot: string; badge: string; ring: string }> = {
-  Freelance:  { dot: 'bg-[#C9A227]',   badge: 'text-[#C9A227] bg-[#C9A227]/10 border border-[#C9A227]/30',    ring: 'ring-[#C9A227]/20' },
-  Internship: { dot: 'bg-[#2563EB]',   badge: 'text-[#2563EB] bg-[#EFF6FF] border border-[#93C5FD]/60',        ring: 'ring-[#2563EB]/15' },
-  'Part-time':{ dot: 'bg-emerald-500', badge: 'text-emerald-700 bg-emerald-50 border border-emerald-200',        ring: 'ring-emerald-100' },
+  Freelance: { dot: 'bg-[#C9A227]', badge: 'text-[#C9A227] bg-[#C9A227]/10 border border-[#C9A227]/30', ring: 'ring-[#C9A227]/20' },
+  Internship: { dot: 'bg-[#2563EB]', badge: 'text-[#2563EB] bg-[#EFF6FF] border border-[#93C5FD]/60', ring: 'ring-[#2563EB]/15' },
+  'Part-time': { dot: 'bg-emerald-500', badge: 'text-emerald-700 bg-emerald-50 border border-emerald-200', ring: 'ring-emerald-100' },
 }
 
 onMounted(() => {
@@ -75,22 +79,28 @@ onMounted(() => {
   gsap.fromTo(
     sectionRef.value.querySelectorAll('.reveal-up'),
     { y: 40, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-      scrollTrigger: { trigger: sectionRef.value, start: 'top 75%' } },
+    {
+      y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: sectionRef.value, start: 'top 75%' }
+    },
   )
 
   gsap.fromTo(
     '.timeline-progress',
     { scaleY: 0 },
-    { scaleY: 1, duration: 1.5, ease: 'power2.out', transformOrigin: 'top',
-      scrollTrigger: { trigger: timelineRef.value, start: 'top 70%' } },
+    {
+      scaleY: 1, duration: 1.5, ease: 'power2.out', transformOrigin: 'top',
+      scrollTrigger: { trigger: timelineRef.value, start: 'top 70%' }
+    },
   )
 
   gsap.fromTo(
     '.timeline-item',
     { x: -30, opacity: 0 },
-    { x: 0, opacity: 1, duration: 0.7, stagger: 0.2, ease: 'power3.out',
-      scrollTrigger: { trigger: timelineRef.value, start: 'top 75%' } },
+    {
+      x: 0, opacity: 1, duration: 0.7, stagger: 0.2, ease: 'power3.out',
+      scrollTrigger: { trigger: timelineRef.value, start: 'top 75%' }
+    },
   )
 })
 </script>
@@ -121,12 +131,10 @@ onMounted(() => {
         <div class="space-y-6 pl-14">
           <div v-for="(exp, i) in experiences" :key="i" class="timeline-item relative">
             <!-- Timeline dot -->
-            <div
-              class="absolute -left-9 top-3 w-4 h-4 rounded-full border-2 border-white shadow-md"
+            <div class="absolute -left-9 top-3 w-4 h-4 rounded-full border-2 border-white shadow-md"
               :class="roleTypeMeta[exp.roleType].dot">
               <span class="absolute w-6 h-6 -top-1 -left-1 rounded-full opacity-20 animate-ping"
-                :class="roleTypeMeta[exp.roleType].dot"
-                style="animation-duration: 3s" />
+                :class="roleTypeMeta[exp.roleType].dot" style="animation-duration: 3s" />
             </div>
 
             <!-- Card -->
@@ -172,6 +180,19 @@ onMounted(() => {
                   {{ bullet }}
                 </li>
               </ul>
+
+              <!-- Coming soon badge -->
+              <div v-if="exp.comingSoon" class="mb-4">
+                <span
+                  class="inline-flex items-center gap-2 text-xs font-semibold text-[#C9A227] bg-[#C9A227]/10 border border-[#C9A227]/30 px-3 py-1 rounded-full">
+                  <span class="relative flex h-2 w-2">
+                    <span
+                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C9A227] opacity-75" />
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#C9A227]" />
+                  </span>
+                  Coming Soon — {{ exp.comingSoon }}
+                </span>
+              </div>
 
               <!-- Tech stack chips -->
               <div class="flex flex-wrap gap-1.5 pt-1 border-t border-[#E8E4DC]">

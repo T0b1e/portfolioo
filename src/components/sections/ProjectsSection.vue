@@ -291,6 +291,35 @@ const projects: Project[] = [
     year: 'Sep 2023',
     githubUrl: 'https://github.com/T0b1e/quickmath',
   },
+  {
+    name: 'Color Meter (Color Picker)',
+    icon: '➗',
+    description: "I have a problem: when trying to find the color code of my wall for a decorating project, all I could find were app-only options, no browser-based tools. That's why I decided to make my own.",
+    tags: ['Vue.js'],
+    category: 'Tool',
+    year: 'Sep 2023',
+    url: 'https://color-meter.narongkorn.com',
+    githubUrl: 'https://github.com/T0b1e/color-meter',
+  },
+  {
+    name: 'Cam2c',
+    icon: '➗',
+    description: "Machine learning project for real-time detection and counting of ice bags on a conveyor belt, using CCTV via the RTSP protocol.",
+    tags: ['Vue.js'],
+    category: 'Tool',
+    year: 'Sep 2023',
+    githubUrl: 'https://github.com/T0b1e/cam2c',
+  },
+  {
+    name: 'Faktuan',
+    icon: '➗',
+    description: "Back in school, did you ever forget your homework, wear the wrong outfit for a special day, miss a class, or not know when a teacher was absent or a day was free? That's why I built this — a helper that reminds you of upcoming tasks right in your chat group or personal chat (currently supports the LINE app only).",
+    tags: ['Vue.js'],
+    category: 'Tool',
+    year: 'Sep 2023',
+    url: 'https://fak-tuan.narongkorn.com',
+    githubUrl: 'https://github.com/T0b1e/fak-tuan',
+  },
 ]
 
 const filtered = computed(() => {
