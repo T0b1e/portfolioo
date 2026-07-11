@@ -21,6 +21,11 @@ const router = createRouter({
       component: () => import('../views/BlogView.vue'),
     },
     {
+      path: '/projects',
+      name: 'projects-3d',
+      component: () => import('../views/ProjectsView.vue'),
+    },
+    {
       path: '/blog/:slug',
       name: 'blog-post',
       component: () => import('../views/BlogPostView.vue'),

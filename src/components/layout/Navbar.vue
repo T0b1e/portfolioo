@@ -12,6 +12,7 @@ const { isDark, toggle: toggleTheme } = useTheme()
 const navLinks = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: '3D Projects', href: '/projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
   { label: 'Blog (1 Recent Blog Written)', href: '/blog' },
